@@ -21,6 +21,11 @@ class PygameDisplay:
         self.screen.blit(text_surface, (10, self.height * self.size_cell + 10))
         pygame.display.flip()
 
+    def draw_text(self, text, y):
+        text_surface = self.font.render(text, True, BLACK)
+        text_rect = text_surface.get_rect(center=(self.width * self.size_cell // 2, y))
+        self.screen.blit(text_surface, text_rect)
+
     def cell_color(self, game, cell):
         if game.snakes[0].head() == cell:
             return LIGHT_GREEN
@@ -95,3 +100,14 @@ class PygameDisplay:
         self.draw_arena(game)
         text = f"{winner.name} wins!"
         self.draw_info_bar(text)
+
+    def show_end_screen(self, players, scores, winner):
+        self.screen.fill(WHITE)
+        text = f"{players[winner].name} wins!"
+        self.draw_text(text, y=self.height * self.size_cell // 2 - 20)
+        score_text = f"Scores: {players[0].name}: {scores[0]}, {players[1].name}: {scores[1]}"
+        self.draw_text(score_text, y=self.height * self.size_cell // 2 + 20)
+        text_replay = "Press R to replay or escape to quit."
+        self.draw_text(text_replay, y=self.height * self.size_cell // 2 + 60)
+        pygame.display.flip()
+        
