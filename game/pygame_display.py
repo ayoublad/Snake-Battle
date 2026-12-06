@@ -15,6 +15,18 @@ class PygameDisplay:
         font = pygame.font.SysFont("ubuntu", 28)  # Use default font if the custom font is not available
         self.font = font
 
+    def wait_for_key(self, allowed_keys):
+        clock = pygame.time.Clock()
+        while True:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    raise SystemExit
+                if event.type == pygame.KEYDOWN:
+                    if event.key in allowed_keys:
+                        return event.key
+            clock.tick(30)  # Limit the frame rate to 30 FPS
+
     def draw_info_bar(self, text):
         pygame.draw.rect(self.screen, LIGHT_GREY, pygame.Rect(0, self.height * self.size_cell, self.width * self.size_cell, self.info_bar_height))
         text_surface = self.font.render(text, True, BLACK)
