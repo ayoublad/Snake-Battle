@@ -100,6 +100,14 @@ class PygameDisplay:
         self.draw_arena(game)
         text = f"{winner.name} wins!"
         self.draw_info_bar(text)
+    
+    def show_home_screen(self):
+        self.screen.fill(WHITE)
+        text = "Welcome to Snake Battle!"
+        self.draw_text(text, y=self.height * self.size_cell // 2 - 20)
+        text_instructions = "Press Enter to start the game."
+        self.draw_text(text_instructions, y=self.height * self.size_cell // 2 + 20)
+        pygame.display.flip()
 
     def show_end_screen(self, players, scores, winner):
         self.screen.fill(WHITE)
