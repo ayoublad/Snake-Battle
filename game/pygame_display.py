@@ -130,4 +130,33 @@ class PygameDisplay:
         text_replay = "Press R to replay or escape to quit."
         self.draw_text(text_replay, y=self.height * self.size_cell // 2 + 60)
         pygame.display.flip()
-        
+
+    def draw_name_screen(self, name):
+        self.screen.fill(WHITE)
+        text = "Enter your name (max 20 characters):"
+        self.draw_text(text, y=self.height * self.size_cell // 2 - 20)
+        self.draw_text(name, y=self.height * self.size_cell // 2 + 20)
+        pygame.display.flip()
+
+    def ask_name(self):
+        clock = pygame.time.Clock()
+        name = ""
+        self.draw_name_screen(name)
+        while True:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    raise SystemExit
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_RETURN:
+                        if name:
+                            return name
+                    if event.key == pygame.K_BACKSPACE:    
+                        if name:
+                            name = name[:-1]
+                            self.draw_name_screen(name)
+                elif event.type == pygame.TEXTINPUT:
+                    if len(name) < 20:  # Limit the name length to 20 characters
+                        name += event.text
+                        self.draw_name_screen(name)
+            clock.tick(30)

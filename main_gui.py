@@ -14,13 +14,14 @@ def main():
     pygame.init()
     running = True
     scores = [0, 0]  # Initialize scores for both players
-    name_human = input("Enter your name: ")
-    players = [PygameHumanPlayer(name_human, player_id=0), StrategicAIPlayer("AI", player_id=1)] 
+    players = [PygameHumanPlayer("Player 1", player_id=0), StrategicAIPlayer("AI", player_id=1)] 
     display = PygameDisplay(width=WIDTH, height=HEIGHT, size_cell=40)
     display.show_home_screen()
     key = display.wait_for_key([pygame.K_RETURN, pygame.K_ESCAPE])  # Wait for Enter or Escape key
     if key == pygame.K_ESCAPE:
         running = False
+    name_human = display.ask_name()
+    players[0].name = name_human  # Set the human player's name
     while running:
         game = create_game(width=WIDTH, height=HEIGHT, density=DENSITY)
         winner = play_game(game=game, players=players, display=display)
