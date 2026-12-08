@@ -20,7 +20,7 @@ async def main():
     if key == pygame.K_ESCAPE:
         pygame.quit()
         return
-    name_human = display.ask_name()
+    name_human = await display.ask_name()
     players = [PygameHumanPlayer(name_human, player_id=0), StrategicAIPlayer("AI", player_id=1)] 
     while True:
         game = create_game(width=WIDTH, height=HEIGHT, density=DENSITY)

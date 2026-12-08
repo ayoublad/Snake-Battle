@@ -141,7 +141,7 @@ class PygameDisplay:
         self.draw_text(name, y=self.height * self.size_cell // 2 + 20)
         pygame.display.flip()
 
-    def ask_name(self):
+    async def ask_name(self):
         clock = pygame.time.Clock()
         name = ""
         self.draw_name_screen(name)
@@ -163,3 +163,4 @@ class PygameDisplay:
                         name += event.text
                         self.draw_name_screen(name)
             clock.tick(30)
+            await asyncio.sleep(0) 
