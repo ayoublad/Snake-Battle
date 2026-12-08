@@ -1,5 +1,6 @@
 # 🐍 Snake Battle
 [![Tests Snake Battle](https://github.com/ayoublad/Snake-Battle/actions/workflows/tests.yml/badge.svg)](https://github.com/ayoublad/Snake-Battle/actions/workflows/tests.yml)
+
 Jeu de Snake en Python qui oppose un serpent contrôlé par le joueur à un serpent piloté par une IA, dans une arène parsemée de murs à éviter. Le premier serpent qui percute un mur, l’autre serpent ou son propre corps a perdu.
 
 ![Partie en cours](https://github.com/user-attachments/assets/c6430cbf-c1a9-47d3-9cb3-62e6bba850c5)
