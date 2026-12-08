@@ -161,6 +161,6 @@ pytest tests/test_game.py      # un seul fichier
  
 ## Auteur
  
-**Ayoub Ladjici** — [@ayoublad](https://github.com/ayoublad)
+**Ayoub Ladjici** - [@ayoublad](https://github.com/ayoublad)
  
 Projet personnel réalisé pour progresser en Python, en algorithmique et en conception logicielle.
