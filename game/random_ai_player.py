@@ -7,7 +7,7 @@ class RandomAIPlayer:
         self.name = name
         self.player_id = player_id
 
-    def choose_direction(self, game):
+    async def choose_direction(self, game):
         list_directions_possible = []
         for direction in Direction:
             result_move = game.validate_move(self.player_id, direction)

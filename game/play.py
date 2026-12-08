@@ -14,20 +14,20 @@ def create_game(width, height, density):
     return game
 
 
-def play_game(game, players, display=None):
+async def play_game(game, players, display=None):
     while not game.is_over():
         current_player = players[game.current_player]
         if display is not None:
-            display.show_turn(game=game, player=current_player)
-        direction = current_player.choose_direction(game)
+            await display.show_turn(game=game, player=current_player)
+        direction = await current_player.choose_direction(game)
         result_move = game.play(direction)
         while result_move == MoveResult.REFUSED:
             if display is not None:
-                display.show_refused(player=current_player)
-            direction = current_player.choose_direction(game)
+                await display.show_refused(player=current_player)
+            direction = await current_player.choose_direction(game)
             result_move = game.play(direction)
         if display is not None:
-            display.show_move(player=current_player, direction=direction)
+            await display.show_move(player=current_player, direction=direction)
     if display is not None:
-        display.show_game_over(game=game, winner=players[game.winner])
+        await display.show_game_over(game=game, winner=players[game.winner])
     return game.winner

@@ -1,5 +1,5 @@
 import pytest
-
+import asyncio
 from game.arena import Arena
 from game.strategic_ai_player import StrategicAIPlayer
 from game.directions import Direction
@@ -26,12 +26,12 @@ def test_avoids_trap_and_randomly_ties_allowed_directions(build_arena):
     game = Game(arena=build_arena, snake_human=snake_human, snake_ai=snake_ai, first_player=0)
 
     ai_player = StrategicAIPlayer(name = "AI", player_id = 1)
-    direction_chosed_by_strategic_ai_player = set()
+    direction_chosen_by_strategic_ai_player = set()
     for _ in range(100):
-        direction = ai_player.choose_direction(game)
-        direction_chosed_by_strategic_ai_player.add(direction)
+        direction = asyncio.run(ai_player.choose_direction(game))
+        direction_chosen_by_strategic_ai_player.add(direction)
         assert direction != Direction.LEFT
-    assert direction_chosed_by_strategic_ai_player == {Direction.RIGHT, Direction.DOWN}
+    assert direction_chosen_by_strategic_ai_player == {Direction.RIGHT, Direction.DOWN}
    
 def test_dead_end_still_chooses_an_allowed_direction(build_arena):
     snake_ai = Snake(initial_position=(2, 2))
@@ -45,10 +45,10 @@ def test_dead_end_still_chooses_an_allowed_direction(build_arena):
     game = Game(arena=build_arena, snake_human=snake_human, snake_ai=snake_ai, first_player=0)
 
     ai_player = StrategicAIPlayer(name="AI", player_id=1)
-    direction_chosed_by_strategic_ai_player = set()
+    direction_chosen_by_strategic_ai_player = set()
     for _ in range(100):
-        direction = ai_player.choose_direction(game=game)
-        direction_chosed_by_strategic_ai_player.add(direction)
+        direction = asyncio.run(ai_player.choose_direction(game=game))
+        direction_chosen_by_strategic_ai_player.add(direction)
         move_result = game.validate_move(snake_id=ai_player.player_id, direction=direction)
         assert move_result == MoveResult.FATAL
-    assert direction_chosed_by_strategic_ai_player == {Direction.UP, Direction.DOWN, Direction.LEFT}
+    assert direction_chosen_by_strategic_ai_player == {Direction.UP, Direction.DOWN, Direction.LEFT}

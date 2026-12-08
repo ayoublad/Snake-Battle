@@ -1,5 +1,5 @@
 import pytest
-
+import asyncio
 from game.arena import Arena
 from game.prudent_ai_player import PrudentAIPlayer
 from game.directions import Direction
@@ -29,18 +29,18 @@ def build_game():
 def test_never_fatal_move(build_game):
     game = build_game
     ai_player = PrudentAIPlayer(name="AI", player_id=1)
-    direction_chosed_by_prudent_ai_player = set()
+    direction_chosen_by_prudent_ai_player = set()
     for _ in range(100):
-        direction = ai_player.choose_direction(game)
-        direction_chosed_by_prudent_ai_player.add(direction)
-    assert direction_chosed_by_prudent_ai_player == {Direction.LEFT, Direction.RIGHT}
+        direction = asyncio.run(ai_player.choose_direction(game))
+        direction_chosen_by_prudent_ai_player.add(direction)
+    assert direction_chosen_by_prudent_ai_player == {Direction.LEFT, Direction.RIGHT}
 
 def test_return_always_a_move_even_if_all_are_fatal():
     arena = Arena(width=4, height=4, walls=[(0, 1)])
 
     snake_ai = Snake((2, 0))
-    snake_ai.move_forward(destination = (1, 0), growth = True)
-    snake_ai.move_forward(destination = (0, 0), growth = True)
+    snake_ai.move_forward(destination=(1, 0), growth = True)
+    snake_ai.move_forward(destination=(0, 0), growth = True)
 
     snake_human = Snake((3, 3))
     snake_human.move_forward(destination = (2, 3), growth = True)
@@ -49,10 +49,10 @@ def test_return_always_a_move_even_if_all_are_fatal():
     game = Game(arena=arena, snake_human=snake_human, snake_ai=snake_ai, first_player=0)
 
     ai_player = PrudentAIPlayer(name="AI", player_id=1)
-    direction_chosed_by_prudent_ai_player = set()
+    direction_chosen_by_prudent_ai_player = set()
     for _ in range(100):
-        direction = ai_player.choose_direction(game=game)
-        direction_chosed_by_prudent_ai_player.add(direction)
+        direction = asyncio.run(ai_player.choose_direction(game=game))
+        direction_chosen_by_prudent_ai_player.add(direction)
         assert direction != Direction.RIGHT
         assert game.validate_move(1, direction) == MoveResult.FATAL
-    assert direction_chosed_by_prudent_ai_player == {Direction.UP, Direction.LEFT, Direction.DOWN}
+    assert direction_chosen_by_prudent_ai_player == {Direction.UP, Direction.LEFT, Direction.DOWN}

@@ -1,3 +1,5 @@
+import asyncio
+
 from game.directions import Direction
 import pygame
 
@@ -6,7 +8,7 @@ class PygameHumanPlayer:
         self.name = name
         self.player_id = player_id
 
-    def choose_direction(self, game):
+    async def choose_direction(self, game):
         #print("Please choose a direction (↑=up, ↓=down, ←=left, →=right) : ")
         clock = pygame.time.Clock()
         while True:
@@ -26,4 +28,5 @@ class PygameHumanPlayer:
                     else:
                         #print("Invalid input. Please choose a direction (↑=up, ↓=down, ←=left, →=right) : ")
                         pass
-            clock.tick(30)  # Limit the frame rate to 30 FPS
+            clock.tick(30)
+            await asyncio.sleep(0)
