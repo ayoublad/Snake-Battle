@@ -1,6 +1,5 @@
 import asyncio
 from game.play import create_game, play_game
-from game.prudent_ai_player import PrudentAIPlayer
 from game.strategic_ai_player import StrategicAIPlayer
 
 async def run_tournament(players, nb_games, width, height, density):
