@@ -1,3 +1,5 @@
+import asyncio
+
 import pygame
 from assets.colors import *
 from game.directions import Direction
@@ -15,7 +17,7 @@ class PygameDisplay:
         font = pygame.font.SysFont("ubuntu", 28)  # Use default font if the custom font is not available
         self.font = font
 
-    def wait_for_key(self, allowed_keys):
+    async def wait_for_key(self, allowed_keys):
         clock = pygame.time.Clock()
         while True:
             for event in pygame.event.get():
@@ -25,7 +27,8 @@ class PygameDisplay:
                 if event.type == pygame.KEYDOWN:
                     if event.key in allowed_keys:
                         return event.key
-            clock.tick(30)  # Limit the frame rate to 30 FPS
+            clock.tick(30) 
+            await asyncio.sleep(0.01) 
 
     def draw_info_bar(self, text):
         pygame.draw.rect(self.screen, LIGHT_GREY, pygame.Rect(0, self.height * self.size_cell, self.width * self.size_cell, self.info_bar_height))

@@ -1,3 +1,5 @@
+import asyncio
+
 from game.strategic_ai_player import StrategicAIPlayer
 from game.pygame_display import PygameDisplay
 from game.pygame_human_player import PygameHumanPlayer
@@ -9,12 +11,12 @@ WIDTH = 15
 HEIGHT = 10
 DENSITY = 0.2
 
-def main():
+async def main():
     pygame.init()
     scores = [0, 0]  # Initialize scores for both players
     display = PygameDisplay(width=WIDTH, height=HEIGHT, size_cell=40)
     display.show_home_screen()
-    key = display.wait_for_key([pygame.K_RETURN, pygame.K_ESCAPE])  # Wait for Enter or Escape key
+    key = await display.wait_for_key([pygame.K_RETURN, pygame.K_ESCAPE])  # Wait for Enter or Escape key
     if key == pygame.K_ESCAPE:
         pygame.quit()
         return
@@ -25,13 +27,13 @@ def main():
         winner = play_game(game=game, players=players, display=display)
         scores[winner] += 1  # Update the score for the winning player
         display.show_end_screen(players, scores, winner)
-        key = display.wait_for_key([pygame.K_r, pygame.K_ESCAPE])  # Wait for R or Escape key
+        key = await display.wait_for_key([pygame.K_r, pygame.K_ESCAPE])  # Wait for R or Escape key
         if key == pygame.K_ESCAPE:
             break
     pygame.quit()
 
 if __name__ == "__main__":
     try:
-        main()
+        asyncio.run(main())
     except KeyboardInterrupt:
         print("\nGame interrupted by user.")
