@@ -45,18 +45,22 @@ Il n'y a jamais d'égalité : les coups étant successifs, un seul serpent peut 
 ## Installation
  
 Prérequis : **Python 3** (développé et testé avec Python 3.14) et **Git**.
- 
-```bash
+
 # 1. Récupérer le projet
+```bash
 git clone https://github.com/ayoublad/Snake-Battle.git
 cd Snake-Battle
- 
+```
+
 # 2. Créer et activer un environnement virtuel
+```bash
 python3 -m venv .venv
 source .venv/bin/activate        # Linux, macOS, WSL
-# .venv\Scripts\activate         # Windows (PowerShell ou cmd)
- 
+.venv\Scripts\activate         # Windows (PowerShell ou cmd)
+```
+
 # 3. Installer les dépendances (pytest et pygame-ce)
+```bash
 pip install -r requirements.txt
 ```
  
