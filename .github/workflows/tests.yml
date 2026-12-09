@@ -1,4 +1,4 @@
-name: Tests Snake Battle
+name: CI/CD Snake Battle
 on: push
 jobs:
   tests:
@@ -14,3 +14,37 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run tests
         run: pytest
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - name: Get the project
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install pygbag
+        run: pip install pygbag
+      - name: Prepare clean repository
+        run: |
+          mkdir -p build-src/snake-battle-web 
+          cp -r main.py game assets build-src/snake-battle-web
+      - name: Build the web version of the game
+        run: pygbag build-src/snake-battle-web --build
+      - name: Upload the web version of the game
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build-src/snake-battle-web/build/web
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+          
