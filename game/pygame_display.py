@@ -1,3 +1,5 @@
+import asyncio
+
 import pygame
 from assets.colors import *
 from game.directions import Direction
@@ -15,7 +17,7 @@ class PygameDisplay:
         font = pygame.font.SysFont("ubuntu", 28)  # Use default font if the custom font is not available
         self.font = font
 
-    def wait_for_key(self, allowed_keys):
+    async def wait_for_key(self, allowed_keys):
         clock = pygame.time.Clock()
         while True:
             for event in pygame.event.get():
@@ -25,7 +27,8 @@ class PygameDisplay:
                 if event.type == pygame.KEYDOWN:
                     if event.key in allowed_keys:
                         return event.key
-            clock.tick(30)  # Limit the frame rate to 30 FPS
+            clock.tick(30) 
+            await asyncio.sleep(0.01) 
 
     def draw_info_bar(self, text):
         pygame.draw.rect(self.screen, LIGHT_GREY, pygame.Rect(0, self.height * self.size_cell, self.width * self.size_cell, self.info_bar_height))
@@ -97,23 +100,23 @@ class PygameDisplay:
         elif direction == Direction.RIGHT:
             return [(px + size, py + size // 2), (px, py), (px, py + size)]
 
-    def show_turn(self, game, player):
+    async def show_turn(self, game, player):
         self.draw_arena(game)
         self.draw_info_bar(f"Turn: {game.turn} - {player.name}'s turn")
 
-    def show_move(self, player, direction):
-        pygame.time.wait(100)  # Wait for 100 milliseconds to show the move
+    async def show_move(self, player, direction):
+        await asyncio.sleep(0.1)
         self.draw_info_bar(f"{player.name} played direction: {direction.name}")
 
-    def show_refused(self, player):
+    async def show_refused(self, player):
         self.draw_info_bar(f"{player.name}'s move was refused. Please choose a different direction.")
 
-    def show_game_over(self, game, winner):
+    async def show_game_over(self, game, winner):
         self.draw_arena(game)
         text = f"{winner.name} wins!"
         self.draw_info_bar(text)
     
-    def show_home_screen(self):
+    async def show_home_screen(self):
         self.screen.fill(WHITE)
         text = "Welcome to Snake Battle!"
         self.draw_text(text, y=self.height * self.size_cell // 2 - 20)
@@ -121,7 +124,7 @@ class PygameDisplay:
         self.draw_text(text_instructions, y=self.height * self.size_cell // 2 + 20)
         pygame.display.flip()
 
-    def show_end_screen(self, players, scores, winner):
+    async def show_end_screen(self, players, scores, winner):
         self.screen.fill(WHITE)
         text = f"{players[winner].name} wins!"
         self.draw_text(text, y=self.height * self.size_cell // 2 - 20)
@@ -138,7 +141,7 @@ class PygameDisplay:
         self.draw_text(name, y=self.height * self.size_cell // 2 + 20)
         pygame.display.flip()
 
-    def ask_name(self):
+    async def ask_name(self):
         clock = pygame.time.Clock()
         name = ""
         self.draw_name_screen(name)
@@ -160,3 +163,4 @@ class PygameDisplay:
                         name += event.text
                         self.draw_name_screen(name)
             clock.tick(30)
+            await asyncio.sleep(0) 

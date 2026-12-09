@@ -1,5 +1,5 @@
 import pytest
-
+import asyncio
 from random import seed
 from game.arena import Arena
 from game.random_ai_player import RandomAIPlayer
@@ -31,7 +31,7 @@ def test_never_u_turn(build_game):
     ai_player = RandomAIPlayer(name="AI", player_id=1)
 
     for _ in range(100):
-        direction = ai_player.choose_direction(game)
+        direction = asyncio.run(ai_player.choose_direction(game))
         assert direction != Direction.UP 
 
 @pytest.mark.parametrize("random_seed", range(100))
@@ -39,10 +39,10 @@ def test_random_ai_uses_all_valid_directions(build_game, random_seed):
     seed(random_seed)
     game = build_game
     ai_player = RandomAIPlayer(name="AI", player_id=1)
-    set_direction_chosed_by_ai = set()
+    set_direction_chosen_by_ai = set()
     for _ in range(100):
-        direction = ai_player.choose_direction(game)
-        set_direction_chosed_by_ai.add(direction)
+        direction = asyncio.run(ai_player.choose_direction(game))
+        set_direction_chosen_by_ai.add(direction)
         
-    assert set_direction_chosed_by_ai == {Direction.LEFT, Direction.RIGHT, Direction.DOWN}
+    assert set_direction_chosen_by_ai == {Direction.LEFT, Direction.RIGHT, Direction.DOWN}
 

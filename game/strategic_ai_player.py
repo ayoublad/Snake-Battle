@@ -7,7 +7,7 @@ class StrategicAIPlayer:
         self.name = name
         self.player_id = player_id
 
-    def choose_direction(self, game):
+    async def choose_direction(self, game):
         dict_directions_possible = dict()
         for direction in Direction:
             move_result = game.validate_move(self.player_id, direction)

@@ -12,7 +12,7 @@ class HumanPlayer:
         self.name = name
         self.player_id = player_id
 
-    def choose_direction(self, game):
+    async def choose_direction(self, game):
         while True:
             answer = input(f"Player {self.name},\nPlease choose a direction (z=up, s=down, q=left, d=right) : ")
             if not answer:

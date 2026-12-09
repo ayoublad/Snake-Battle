@@ -76,8 +76,8 @@ Toutes les commandes se lancent **depuis la racine du projet**, environnement vi
  
 | Commande | Mode |
 | --- | --- |
-| `python main_gui.py` | Version graphique (recommandée) |
-| `python main.py` | Version console |
+| `python main.py` | Version graphique (recommandée) |
+| `python main_console.py` | Version console |
 | `python tournament.py` | Tournoi entre deux IA, sans affichage |
  
 ## Commandes
@@ -116,7 +116,7 @@ La logique du jeu ne dépend ni des joueurs ni de l'affichage : chaque joueur re
  
 ```mermaid
 flowchart TD
-    M["main.py / main_gui.py / tournament.py"] --> P["play_game<br/>boucle de jeu"]
+    M["main.py / main_console.py / tournament.py"] --> P["play_game<br/>boucle de jeu"]
     P --> J["Joueurs<br/>humain console, humain pygame,<br/>IA aléatoire, prudente, stratégique"]
     P --> A["Affichages<br/>console, pygame"]
     P --> G["Game<br/>validation et application des coups"]
@@ -127,8 +127,8 @@ flowchart TD
  
 ```text
 Snake-Battle/
-├── main.py                  # partie en console
-├── main_gui.py              # partie graphique
+├── main.py                  # partie graphique
+├── main_console.py          # partie en console
 ├── tournament.py            # tournoi entre IA
 ├── requirements.txt
 ├── assets/                  # couleurs, police
