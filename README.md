@@ -1,5 +1,5 @@
 # 🐍 Snake Battle
-[![Tests Snake Battle](https://github.com/ayoublad/Snake-Battle/actions/workflows/tests.yml/badge.svg)](https://github.com/ayoublad/Snake-Battle/actions/workflows/ci.yml)
+[![Tests Snake Battle](https://github.com/ayoublad/Snake-Battle/actions/workflows/ci.yml/badge.svg)](https://github.com/ayoublad/Snake-Battle/actions/workflows/ci.yml)
 
 🎮 [Jouer en ligne](https://ayoublad.github.io/Snake-Battle/)
 
