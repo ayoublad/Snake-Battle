@@ -39,7 +39,7 @@ jobs:
           mkdir -p build-src/snake-battle-web 
           cp -r main.py game assets build-src/snake-battle-web
       - name: Build the web version of the game
-        run: pygbag build-src/snake-battle-web --build
+        run: pygbag --build build-src/snake-battle-web 
       - name: Upload the web version of the game
         uses: actions/upload-pages-artifact@v5
         with:
