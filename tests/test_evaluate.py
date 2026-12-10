@@ -25,3 +25,11 @@ def test_evaluate_is_infinity_when_my_opponent_is_dead():
     assert result == MoveResult.FATAL, f"Le mouvement devrait être fatal, mais le résultat est {result}"
     assert game.is_over(), f"La partie devrait être terminée après un mouvement fatal"
     assert evaluate(game, player_id=0) == math.inf
+
+def test_evaluate_is_my_reachable_cells_minus_opponent_reachable_cells():
+    arena = Arena(width=5, height=2, walls=[(1, 0), (1, 1)])
+    snake_1 = Snake(initial_position=(0, 0))
+    snake_2 = Snake(initial_position=(2, 0))
+    game = Game(arena=arena, snake_human=snake_1, snake_ai=snake_2, first_player=0)
+    assert evaluate(game, player_id=0) == -4
+    assert evaluate(game, player_id=1) == 4
