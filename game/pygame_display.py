@@ -178,3 +178,10 @@ class PygameDisplay:
         text_guide = "Appuyez sur 1, 2, 3 ou 4 pour choisir la difficulté."
         self.draw_text(text_guide, y=title_y + 200)
         pygame.display.flip()
+
+    async def choose_difficulty(self):
+        await self.show_difficulty_screen()
+        list_difficulty = list(Difficulty)
+        key = await self.wait_for_key([pygame.K_1 + i for i in range(len(list_difficulty))])
+        index_level = key - pygame.K_1
+        return list_difficulty[index_level]
