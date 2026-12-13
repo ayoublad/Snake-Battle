@@ -3,6 +3,7 @@ import asyncio
 import pygame
 from assets.colors import *
 from game.directions import Direction
+from game.difficulty import Difficulty
 
 class PygameDisplay:
     def __init__(self, width, height, size_cell=40):
@@ -163,4 +164,17 @@ class PygameDisplay:
                         name += event.text
                         self.draw_name_screen(name)
             clock.tick(30)
-            await asyncio.sleep(0) 
+            await asyncio.sleep(0)
+
+    async def show_difficulty_screen(self):
+        self.screen.fill(WHITE)
+        text = "Choisissez votre difficulté"
+        title_y = self.height * self.size_cell // 2 - 60
+        self.draw_text(text, y=title_y)
+        for number, difficulty in enumerate(Difficulty, start=1):
+            label, _ = difficulty.value
+            text_level = f"{number} - {label}"
+            self.draw_text(text_level, y=title_y + number * 40)
+        text_guide = "Appuyez sur 1, 2, 3 ou 4 pour choisir la difficulté."
+        self.draw_text(text_guide, y=title_y + 200)
+        pygame.display.flip()
