@@ -3,6 +3,7 @@ import asyncio
 import pygame
 from assets.colors import *
 from game.directions import Direction
+from game.difficulty import Difficulty
 
 class PygameDisplay:
     def __init__(self, width, height, size_cell=40):
@@ -124,14 +125,29 @@ class PygameDisplay:
         self.draw_text(text_instructions, y=self.height * self.size_cell // 2 + 20)
         pygame.display.flip()
 
-    async def show_end_screen(self, players, scores, winner):
+    async def show_end_screen(self, players, scores, winner, next_difficulty):
         self.screen.fill(WHITE)
-        text = f"{players[winner].name} wins!"
-        self.draw_text(text, y=self.height * self.size_cell // 2 - 20)
-        score_text = f"Scores: {players[0].name}: {scores[0]}, {players[1].name}: {scores[1]}"
-        self.draw_text(score_text, y=self.height * self.size_cell // 2 + 20)
-        text_replay = "Press R to replay or escape to quit."
-        self.draw_text(text_replay, y=self.height * self.size_cell // 2 + 60)
+        lines = [
+            f"{players[winner].name} wins!",
+            f"Scores: {players[0].name}: {scores[0]}, {players[1].name}: {scores[1]}",
+        ]
+        if winner == 0:
+            if next_difficulty is not None:
+                label, _ = next_difficulty.value
+                lines.append(f"Press N to go to the next level: {label}")
+            else:
+                lines.append("You defeated our strongest AI!")
+        lines+=[
+            "Press R to replay",
+            "Press D to choose a different difficulty",
+            "Press Escape to exit",
+        ]
+
+        spacing = 40
+        center_y = self.height * self.size_cell // 2
+        start_y = center_y - (len(lines) - 1) * spacing // 2
+        for i, line in enumerate(lines):
+            self.draw_text(line, y=start_y + i * spacing)
         pygame.display.flip()
 
     def draw_name_screen(self, name):
@@ -163,4 +179,24 @@ class PygameDisplay:
                         name += event.text
                         self.draw_name_screen(name)
             clock.tick(30)
-            await asyncio.sleep(0) 
+            await asyncio.sleep(0)
+
+    async def show_difficulty_screen(self):
+        self.screen.fill(WHITE)
+        text = "Choisissez votre difficulté"
+        title_y = self.height * self.size_cell // 2 - 60
+        self.draw_text(text, y=title_y)
+        for number, difficulty in enumerate(Difficulty, start=1):
+            label, _ = difficulty.value
+            text_level = f"{number} - {label}"
+            self.draw_text(text_level, y=title_y + number * 40)
+        text_guide = "Appuyez sur 1, 2, 3 ou 4 pour choisir la difficulté."
+        self.draw_text(text_guide, y=title_y + 200)
+        pygame.display.flip()
+
+    async def choose_difficulty(self):
+        await self.show_difficulty_screen()
+        list_difficulty = list(Difficulty)
+        key = await self.wait_for_key([pygame.K_1 + i for i in range(len(list_difficulty))])
+        index_level = key - pygame.K_1
+        return list_difficulty[index_level]
