@@ -125,14 +125,29 @@ class PygameDisplay:
         self.draw_text(text_instructions, y=self.height * self.size_cell // 2 + 20)
         pygame.display.flip()
 
-    async def show_end_screen(self, players, scores, winner):
+    async def show_end_screen(self, players, scores, winner, next_difficulty):
         self.screen.fill(WHITE)
-        text = f"{players[winner].name} wins!"
-        self.draw_text(text, y=self.height * self.size_cell // 2 - 20)
-        score_text = f"Scores: {players[0].name}: {scores[0]}, {players[1].name}: {scores[1]}"
-        self.draw_text(score_text, y=self.height * self.size_cell // 2 + 20)
-        text_replay = "Press R to replay or escape to quit."
-        self.draw_text(text_replay, y=self.height * self.size_cell // 2 + 60)
+        lines = [
+            f"{players[winner].name} wins!",
+            f"Scores: {players[0].name}: {scores[0]}, {players[1].name}: {scores[1]}",
+        ]
+        if winner == 0:
+            if next_difficulty is not None:
+                label, _ = next_difficulty.value
+                lines.append(f"Press N to go to the next level: {label}")
+            else:
+                lines.append("You defeated our strongest AI!")
+        lines+=[
+            "Press R to replay",
+            "Press D to choose a different difficulty",
+            "Press Escape to exit",
+        ]
+
+        spacing = 40
+        center_y = self.height * self.size_cell // 2
+        start_y = center_y - (len(lines) - 1) * spacing // 2
+        for i, line in enumerate(lines):
+            self.draw_text(line, y=start_y + i * spacing)
         pygame.display.flip()
 
     def draw_name_screen(self, name):
