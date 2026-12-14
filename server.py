@@ -36,14 +36,19 @@ async def handler(websocket):
         player.player_id = 1
         task = asyncio.create_task(run_game(opponent, opponent_websocket, player, websocket))
         running_games.add(task)
+        task.add_done_callback(running_games.discard)
     else:
         waiting_players.append((player, websocket))
         await websocket.send(json.dumps({
             "type": "waiting"
         }))
 
-    async for message in websocket:
-        player.queue.put_nowait(message)
+    try:
+        async for message in websocket:
+            player.queue.put_nowait(message)
+    finally:
+        if (player, websocket) in waiting_players:
+            waiting_players.remove((player, websocket))
 
 async def main():
     async with serve(handler, "localhost", 8765) as server:
