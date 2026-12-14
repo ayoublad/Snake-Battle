@@ -1,6 +1,8 @@
 const socket = new WebSocket("ws://localhost:8765");
 let myId = null;
 let currentPlayer = null;
+const status = document.getElementById("status");
+const color = document.getElementById("color");
 
 socket.addEventListener("open", function () {
     console.log("Connecté au serveur");
@@ -9,13 +11,43 @@ socket.addEventListener("open", function () {
 socket.addEventListener("message", function (event) {
     const message = JSON.parse(event.data);
     console.log(message.type);
-    if (message.type === "state") {
-        currentPlayer = message.game.current_player;
-        drawGame(message.game);
-    }
-
-    if (message.type === "start") {
-        myId = message.player_id;
+    switch (message.type) {
+        case "waiting":
+            status.textContent = "En attente d'un adversaire...";
+            break;
+        case "start":
+            myId = message.player_id;
+            if (myId === 0) {
+                color.textContent = "Tu joues le serpent vert";
+            }else {
+                color.textContent = "Tu joues le serpent rouge";
+            }
+            break;
+        case "state":
+            currentPlayer = message.game.current_player;
+            drawGame(message.game);
+            if (myId === currentPlayer) {
+                status.textContent = "À toi de jouer";
+            } else {
+                status.textContent = "Tour de l'adversaire";
+            }
+            break;
+        case "refused":
+            status.textContent = "Coup refusé, choisis une autre direction";
+            break;
+        case "game_over":
+            currentPlayer = null;
+            drawGame(message.game);
+            if (message.winner_id === myId) {
+                status.textContent = "Tu as gagné !";
+            } else {
+                status.textContent = "Tu as perdu !";
+            }
+            break;
+        case "move":
+            break;
+        default:
+            console.warn("Message inconnu :", message);
     }
 });
 
