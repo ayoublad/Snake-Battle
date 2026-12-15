@@ -46,6 +46,10 @@ socket.addEventListener("message", function (event) {
             break;
         case "move":
             break;
+        case "opponent_left":
+            currentPlayer = null;
+            status.textContent = "Ton adversaire s'est déconnecté. Tu as gagné !";
+            break;
         default:
             console.warn("Message inconnu :", message);
     }

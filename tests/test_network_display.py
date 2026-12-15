@@ -1,6 +1,8 @@
 import asyncio
 import pytest
 import json
+
+from websockets import ConnectionClosed
 from game.network_display import NetworkDisplay
 from game.network_player import NetworkPlayer
 from game.directions import Direction
@@ -11,6 +13,10 @@ class FakeConnection:
 
     async def send(self, message):
         self.messages.append(message)
+
+class FakeClosedConnection:
+    async def send(self, message):
+        raise ConnectionClosed(None, None)
 
 @pytest.fixture
 def setup_display():
@@ -40,3 +46,19 @@ def test_show_move(setup_display):
     for connection in connections:
         assert len(connection.messages) == 1
         assert json.loads(connection.messages[0]) == expected
+
+def test_send_to_all_continues_when_connection_is_closed():
+    closed_connection = FakeClosedConnection()
+    open_connection = FakeConnection()
+
+    display = NetworkDisplay([
+        closed_connection,
+        open_connection
+    ])
+
+    message = {"type": "state"}
+
+    asyncio.run(display.send_to_all(message))
+
+    assert len(open_connection.messages) == 1
+    assert json.loads(open_connection.messages[0]) == message

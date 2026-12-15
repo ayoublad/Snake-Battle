@@ -1,5 +1,6 @@
 import json
 from game.serialization import game_to_dict
+from websockets.exceptions import ConnectionClosed
 
 class NetworkDisplay:
     def __init__(self, connections):
@@ -8,11 +9,17 @@ class NetworkDisplay:
     async def send_to_all(self, message):
         text = json.dumps(message)
         for connection in self.connections:
-            await connection.send(text)
+            try:
+                await connection.send(text)
+            except ConnectionClosed:
+                print("Un joueur s'est déconnecté. Impossible d'envoyer le message.")
 
     async def send_to_player(self, player_id, message):
         text = json.dumps(message)
-        await self.connections[player_id].send(text)
+        try:
+            await self.connections[player_id].send(text)
+        except ConnectionClosed:
+            print("Un joueur s'est déconnecté. Impossible d'envoyer le message.")
 
     async def show_turn(self, game, player):
         await self.send_to_all({
