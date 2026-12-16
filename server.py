@@ -1,10 +1,9 @@
 import asyncio
 import json
-from collections import deque
 import traceback
-
+import os
+from collections import deque
 from websockets.asyncio.server import serve
-
 from game.network_player import NetworkPlayer, PlayerDisconnected
 from game.network_display import NetworkDisplay
 from game.play import create_game, play_game
@@ -70,8 +69,10 @@ async def handler(websocket):
             waiting_players.remove((player, websocket))
 
 async def main():
-    async with serve(handler, "localhost", 8765) as server:
-        print("Serveur Snake Battle sur ws://localhost:8765")
+    host = os.getenv("HOST", "localhost")
+    port = int(os.getenv("PORT", "8765"))
+    async with serve(handler, host, port) as server:
+        print(f"Serveur Snake Battle sur ws://{host}:{port}")
         await server.serve_forever()
 
 if __name__ == "__main__":
