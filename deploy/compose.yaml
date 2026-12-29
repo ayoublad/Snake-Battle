@@ -2,14 +2,9 @@ services:
   snake-battle:
     image: ghcr.io/ayoublad/snake-battle-server:${TAG:-latest}
     restart: unless-stopped
-    environment:
-      HOST: "0.0.0.0"
-
   caddy:
     image: caddy:2
     restart: unless-stopped
-    environment:
-      DOMAIN: "${DOMAIN:?Définir DOMAIN dans deploy/.env}"
     ports:
       - "80:80"
       - "443:443"
