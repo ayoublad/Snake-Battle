@@ -1,0 +1,3 @@
+{$DOMAIN} {
+    reverse_proxy snake-battle:8765
+}
